@@ -20,7 +20,7 @@
 
   /* ============ CONFIGURACIÓN RÁPIDA ============ */
   // Cambiá el número una sola vez acá (formato internacional, sin +, espacios ni guiones).
-  const WHATSAPP_NUMBER = '5492634276698';
+  const WHATSAPP_NUMBER = '56912345678';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -329,6 +329,20 @@
       }
     });
 
+    // Imagen de la sección "Nosotros" (misma lógica de data-img)
+    const aboutMedia = document.querySelector('.about__media');
+    if (aboutMedia && aboutMedia.dataset.img) {
+      const aboutProbe = new Image();
+      aboutProbe.onload = function () {
+        aboutMedia.style.backgroundImage = 'url("' + aboutMedia.dataset.img + '")';
+        aboutMedia.style.backgroundSize = 'cover';
+        aboutMedia.style.backgroundPosition = 'center';
+        const ph = aboutMedia.querySelector('.about__media-ph');
+        if (ph) ph.style.display = 'none';
+      };
+      aboutProbe.src = aboutMedia.dataset.img;
+    }
+
     let current = 0;
     function open(i) {
       current = i;
@@ -470,7 +484,7 @@
     // Número de WhatsApp flotante (usa la config de arriba)
     const wa = document.getElementById('waFloat');
     if (wa) {
-      wa.href = 'https://wa.me/' + +5492634276698 +
+      wa.href = 'https://wa.me/' + WHATSAPP_NUMBER +
         '?text=' + encodeURIComponent("Hola VIKINGO'S, quiero reservar un turno");
     }
 
